@@ -1,5 +1,7 @@
 # Getting started for SakuraCloud
 
+For 0.1.x or later.
+
 ## Links
 
 - Product Information: http://cloud.sakura.ad.jp/
@@ -19,6 +21,7 @@ You can retreave them from dashboard.
 |----|----|----|
 |Volume(disk) |Fog::Volume::SakuraCloud |Block device for server. |
 |Compute |Fog::Compute::SakuraCloud |Server. |
+|Network |Fog::Network::SakuraCloud |Manage swithces and routers(Internet resource).|
 
 ## Simple start
 
@@ -32,9 +35,7 @@ compute = Fog::Compute::SakuraCloud.new(
 )
 
 
-server = compute.servers.create({
-  :sakuracloud_api_token => 'YOUR_API_TOKEN',
-  :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET',
+server = compute.servers.create(
   :sshkey => '11260003****',          # Your SSH Key id
   :serverplan => '2001',              # Server Type
   :volume => {
@@ -42,7 +43,7 @@ server = compute.servers.create({
     :sourcearchive => '112500463685'  # Ubuntu12.04
   },
   :boot => true
-})
+)
 ```
 
 You can login or integrate with configuration management tools to server at once.
@@ -310,6 +311,182 @@ use `configure` method with SSH Key id.
 ```
 
 
+### Network Service
+
+Initailize Network service.
+
+```
+require 'fog'
+network = Fog::Network::SakuraCloud.new(
+  :sakuracloud_api_token => 'YOUR_API_TOKEN',
+  :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET'
+)
+```
+
+or initailize with `Fog.credentials`
+
+
+```
+Fog.credentials[:sakuracloud_api_token] = 'YOUR_API_TOKEN'
+Fog.credentials[:sakuracloud_api_token_secret] = 'YOUR_API_TOKEN_SECRET'
+
+network = Fog::Network[:sakuracloud]
+```
+
+
+#### Listing switches
+
+use `network.switches`.
+
+```
+ network.switches
+=> [  <Fog::Network::SakuraCloud::Switch
+    id="112600708440",
+    name="foosw01",
+    description="",
+    server_count=0,
+    appliance_count=0,
+    subnets=[],
+    ipv6nets=[],
+    internet=nil,
+    bridge=nil
+  >,
+   <Fog::Network::SakuraCloud::Switch
+    id="112600708441",
+    name="foosw02",
+    description="",
+    server_count=0,
+    appliance_count=0,
+    subnets=[],
+    ipv6nets=[],
+    internet=nil,
+    bridge=nil
+  >,
+   <Fog::Network::SakuraCloud::Switch
+    id="112600708443",
+    name="foort02",
+    description="",
+    server_count=0,
+    appliance_count=0,
+    subnets=[{"ID"=>1422, "NetworkAddress"=>"133.242.241.240", "NetworkMaskLen"=>28, "DefaultRoute"=>"133.242.241.241", "NextHop"=>nil, "StaticRoute"=>nil, "ServiceClass"=>"cloud/global-ipaddress-v4/28", "IPAddresses"=>{"Min"=>"133.242.241.244", "Max"=>"133.242.241.254"}, "Internet"=>{"ID"=>"112600708442", "Name"=>"foort02", "BandWidthMbps"=>100, "ServiceClass"=>"cloud/internet/router/100m"}}],
+    ipv6nets=[],
+    internet={"ID"=>"112600708442", "Name"=>"foort02", "BandWidthMbps"=>100, "Scope"=>"user", "ServiceClass"=>"cloud/internet/router/100m"},
+    bridge=nil
+  >]
+```
+
+#### Listing routers(Internet resource)
+
+use `network.routers`.
+
+
+```
+> network.routers
+=> [  <Fog::Network::SakuraCloud::Router
+    id="112600708442",
+    name="foort02",
+    description="",
+    server_count=nil,
+    appliance_count=nil,
+    subnets=nil,
+    ipv6nets=nil,
+    internet=nil,
+    bridge=nil,
+    networkmasklen=nil
+  >]
+```
+
+
+#### Create switch
+
+use `network.switches.create` with ``:name`.
+
+```
+switch = network.switches.create(:name => 'foosw01')
+```
+
+It creates switch.
+
+```
+=>   <Fog::Network::SakuraCloud::Switch
+    id="112600708440",
+    name="foosw01",
+    description="",
+    server_count=0,
+    appliance_count=0,
+    subnets=[],
+    ipv6nets=[],
+    internet=nil,
+    bridge=nil
+  >
+```
+
+#### Create router
+
+use `network.routers.create` with ``:name` and `:networkmasklen`.
+
+```
+router = network.routers.create(:name => 'foort02', :networkmasklen => 28)
+```
+
+It creates router with subnet and internet access.
+
+```
+=>   <Fog::Network::SakuraCloud::Router
+    id="112600708484",
+    name="foort02",
+    description="",
+    server_count=0,
+    appliance_count=0,
+    subnets=[{"ID"=>1429, "NetworkAddress"=>"133.242.241.0", "NetworkMaskLen"=>28, "DefaultRoute"=>"133.242.241.1", "NextHop"=>nil, "StaticRoute"=>nil, "ServiceClass"=>"cloud/global-ipaddress-v4/28", "IPAddresses"=>{"Min"=>"133.242.241.4", "Max"=>"133.242.241.14"}, "Internet"=>{"ID"=>"112600708483", "Name"=>"foort02", "BandWidthMbps"=>100, "ServiceClass"=>"cloud/internet/router/100m"}}],
+    ipv6nets=[],
+    internet={"ID"=>"112600708483", "Name"=>"foort02", "BandWidthMbps"=>100, "Scope"=>"user", "ServiceClass"=>"cloud/internet/router/100m"},
+    bridge=nil,
+    networkmasklen=28
+  >
+```
+
+
+#### Delete switch
+
+use `network.switches.delete('Switch_id')`
+
+```
+> network.switches.delete('112600053837')
+
+=> true
+```
+
+or execute delete method for switch.
+
+```
+> network.switches.first.delete
+
+=> true
+```
+
+
+#### Delete Router
+
+use `network.routers.delete('Router_ID')`
+
+> Note: Routers are shown by switches list. But you can't delete a router from switch resource. Use `routers`.
+
+```
+> network.routers.delete('112600053837')
+
+=> true
+```
+
+or execute delete method for router.
+
+```
+> network.routers.first.delete
+
+=> true
+```
+
+
 ### Compute Service
 
 Initailize Compute service.
@@ -400,6 +577,18 @@ It creates server.
     Interfaces=[{"id"=>"112600055438", "MACAddress"=>"9C:A3:BA:30:13:28", "IPAddress"=>"133.242.236.247", "UserIPAddress"=>nil, "Hostname"=>nil, "Switch"=>{"id"=>"112500556860", "name"=>"スイッチ", "Scope"=>"shared", "Subnet"=>{"id"=>nil, "NetworkAddress"=>"133.242.236.0", "NetworkMaskLen"=>24, "DefaultRoute"=>"133.242.236.1", "Internet"=>{"BandWidthMbps"=>100}}, "UserSubnet"=>nil}, "PacketFilter"=>nil}]
   >
 ```
+
+##### Example: Create server with specific switch connection.
+
+```
+server = compute.servers.create :name => 'foobar',
+                                :serverplan  => 2001,
+                                :switch => '1126000xxxx'
+```
+
+It creates server with specific switch.
+
+You can pass multiple connection with comma sepaleted string like '1126000xxxx,1126000xxxx,1126000xxxx'.
 
 #### Listing available servers
 
