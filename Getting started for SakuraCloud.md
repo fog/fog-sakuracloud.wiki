@@ -268,6 +268,17 @@ or execute delete method for disk.
 > volume.disks.each {|d| d.delete}
 ```
 
+#### Associate IP address to disk
+
+use `disk.associate_ip('<ipaddress>', <netmask>, 'defaultroute')`
+
+
+```
+> disk = volume.disks.first
+disk.associate_ip('133.242.xxxx.xxx', 28, '133.242.xxx.xxx')
+=> true
+```
+
 
 ### SSH Key Service (Part of the Compute Service)
 
