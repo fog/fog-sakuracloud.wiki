@@ -1,6 +1,6 @@
 # Getting started for SakuraCloud
 
-For 0.1.x or later.
+For 1.0.x or later.
 
 ## Links
 
@@ -28,7 +28,7 @@ You can retreave them from dashboard.
 Inital boot from template with ssh key.
 
 ```
-require 'fog'
+require 'fog/sakuracloud'
 compute = Fog::Compute::SakuraCloud.new(
   :sakuracloud_api_token => 'YOUR_API_TOKEN',
   :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET'
@@ -58,7 +58,7 @@ Usage for SakuraCloud Services.
 Initailize Volume service.
 
 ```
-require 'fog'
+require 'fog/sakuracloud'
 volume = Fog::Volume::SakuraCloud.new(
   :sakuracloud_api_token => 'YOUR_API_TOKEN',
   :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET'
@@ -100,7 +100,7 @@ use `volume.plans`.
 use `volume.archives`.
 
 ```
-require 'fog'
+require 'fog/sakuracloud'
 volume = Fog::Volume::SakuraCloud.new(
   :sakuracloud_api_token => 'YOUR_API_TOKEN',
   :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET'
@@ -285,7 +285,7 @@ disk.associate_ip('133.242.xxxx.xxx', 28, '133.242.xxx.xxx')
 Initailize Compute service.
 
 ```
-require 'fog'
+require 'fog/sakuracloud'
 compute = Fog::Compute::SakuraCloud.new(
   :sakuracloud_api_token => 'YOUR_API_TOKEN',
   :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET'
@@ -327,7 +327,7 @@ use `configure` method with SSH Key id.
 Initailize Network service.
 
 ```
-require 'fog'
+require 'fog/sakuracloud'
 network = Fog::Network::SakuraCloud.new(
   :sakuracloud_api_token => 'YOUR_API_TOKEN',
   :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET'
@@ -503,7 +503,7 @@ or execute delete method for router.
 Initailize Compute service.
 
 ```
-require 'fog'
+require 'fog/sakuracloud'
 compute = Fog::Compute::SakuraCloud.new(
   :sakuracloud_api_token => 'YOUR_API_TOKEN',
   :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET'
