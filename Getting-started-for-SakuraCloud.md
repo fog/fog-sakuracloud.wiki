@@ -37,11 +37,25 @@ compute = Fog::Compute::SakuraCloud.new(
 
 
 server = compute.servers.create(
+  :name  => 'fogserver',
   :sshkey => '11260003****',          # Your SSH Key id
   :serverplan => '2001',              # Server Type
   :volume => {
     :diskplan => 4,                   # Type SSD
-    :sourcearchive => '112500463685'  # Ubuntu12.04
+    :sourcearchive => '112700660567'  # Ubuntu14.04
+  },
+  :boot => true
+)
+
+## With Startup Script
+server = compute.servers.create(
+  :name  => 'fogserver',
+  :sshkey => '11260003****',          # Your SSH Key id
+  :startup_sctipt => ['11260003****'],# Array or String
+  :serverplan => '2001',              # Server Type
+  :volume => {
+    :diskplan => 4,                   # Type SSD
+    :sourcearchive => '112700660567'  # Ubuntu14.04
   },
   :boot => true
 )
@@ -718,6 +732,23 @@ For example, user scope only.
   >
 ```
 
+Get by ID.
+
+```
+> script.notes.get('112700760023')
+
+=>   <Fog::SakuraCloud::Script::Note
+    id="112700760023",
+    name="barfoo",
+    note_class="shell",
+    scope="user",
+    content="#!/bin/bash\n echo 'this is startup script.'",
+    description="",
+    remark=nil,
+    availability="available",
+    icon=nil
+  >
+```
 
 #### Create new note
 
