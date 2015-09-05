@@ -1,6 +1,6 @@
 # Getting started for SakuraCloud
 
-For 1.0.x or later.
+For 1.1.x or later.
 
 ## Links
 
@@ -22,6 +22,7 @@ You can retreave them from dashboard.
 |Volume(disk) |Fog::Volume::SakuraCloud |Block device for server. |
 |Compute |Fog::Compute::SakuraCloud |Server. |
 |Network |Fog::Network::SakuraCloud |Manage swithces and routers(Internet resource).|
+|Script  |Fog::SakuraCloud::Script |Manage Startup Scripts(Notes).|
 
 ## Simple start
 
