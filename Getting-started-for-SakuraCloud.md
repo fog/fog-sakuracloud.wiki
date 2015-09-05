@@ -649,3 +649,148 @@ force stop
 
 => true
 ```
+
+### Script Service
+
+
+Initailize Script service.
+
+```
+require 'fog/sakuracloud'
+script = Fog::SakuraCloud::Script.new(
+  :sakuracloud_api_token => 'YOUR_API_TOKEN',
+  :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET'
+)
+```
+
+or initailize with `Fog.credentials`
+
+
+```
+Fog.credentials[:sakuracloud_api_token] = 'YOUR_API_TOKEN'
+Fog.credentials[:sakuracloud_api_token_secret] = 'YOUR_API_TOKEN_SECRET'
+
+script = Fog::SakuraCloud[:script]
+```
+
+
+#### Listing notes
+
+use `script.notes`.
+
+```
+> script.notes
+
+=> [  <Fog::SakuraCloud::Script::Note
+    id="112500569786",
+    name="LAMP",
+    note_class="shell",
+    scope="shared",
+    content="#!/bin/bash\n\n# @sacloud-once\n\n# @sacloud-desc Apache, PHP, MySQLをインストールします。\n# @sacloud-desc （このスクリプトは、CentOS6.XもしくはScientific Linux6.Xでのみ動作します）\n# @sacloud-require-archive distro-centos distro-ver-6.*\n# @sacloud-require-archive distro-sl distro-ver-6.*\n\n#---------START OF iptables---------#\ncat <<'EOT' > /etc/sysconfig/iptables\n*filter\n:INPUT DROP [0:0]\n:FORWARD DROP [0:0]\n:OUTPUT ACCEPT [0:0]\n:fail2ban-SSH - [0:0]\n-A INPUT -p tcp -m multiport --dports 22 -j fail2ban-SSH \n-A INPUT -p TCP -m state --state NEW ! --syn -j DROP\n-A INPUT -m state --state RELATED,ESTABLISHED -j ACCEPT \n-A INPUT -p icmp -j ACCEPT \n-A INPUT -i lo -j ACCEPT \n-A INPUT -p tcp -m tcp --dport 80 -j ACCEPT \n-A INPUT -p tcp -m tcp --dport 443 -j ACCEPT \n-A INPUT -p udp --sport 123 --dport 123 -j ACCEPT\n-A INPUT -p udp --sport 53 -j ACCEPT\n-A INPUT -p tcp -m tcp --dport 22 -j ACCEPT \n-A fail2ban-SSH -j RETURN\nCOMMIT\nEOT\nservice iptables restart\n#---------END OF iptables---------#\n#---------START OF LAMP---------#\nyum -y install expect httpd-devel mod_ssl php-devel php-pear mysql-server php-mbstring php-xml php-gd php-mysql|| exit 1\nservice httpd status >/dev/null 2>&1 || service httpd start\n\nfor i in {1..5}; do\nsleep 1\nservice httpd status && break\n[ \"$i\" -lt 5 ] || exit 1\ndone\nchkconfig httpd on || exit 1\n\nservice mysqld status >/dev/null 2>&1 || service mysqld start\nfor i in {1..5}; do\nsleep 1\nservice mysqld status && break\n[ \"$i\" -lt 5 ] || exit 1\ndone\nchkconfig mysqld on || exit 1\n\nNEWMYSQLPASSWORD=`mkpasswd -l 32 -d 9 -c 9 -C 9 -s 0 -2`\n\n/usr/bin/mysqladmin -u root password \"$NEWMYSQLPASSWORD\" || exit 1\n\ncat <<EOT > /root/.my.cnf\n[client]\nhost     = localhost\nuser     = root\npassword = $NEWMYSQLPASSWORD\nsocket   = /var/lib/mysql/mysql.sock\nEOT\nchmod 600 /root/.my.cnf\n#---------END OF LAMP---------#",
+    description="Apache, PHP, MySQLをインストールします。\n（このスクリプトは、CentOS6.XもしくはScientific Linux6.Xでのみ動作します）",
+    remark={"Require"=>{"Archive"=>{"Tags"=>[["distro-centos", "distro-ver-6.*"], ["distro-sl", "distro-ver-6.*"]]}}},
+    availability="available",
+    icon=nil
+  >,
+   <Fog::SakuraCloud::Script::Note
+    id="112500569787",
+    name="WordPress",
+    note_class="shell",
+    scope="shared",
+-- snip --
+```
+
+For example, user scope only.
+
+```
+> script.notes.find {|note| note.scope == "user"}
+
+=>   <Fog::SakuraCloud::Script::Note
+    id="112700759851",
+    name="foobar",
+    note_class="shell",
+    scope="user",
+    content="/bin/true",
+    description=nil,
+    remark=nil,
+    availability="available",
+    icon=nil
+  >
+```
+
+
+#### Create new note
+
+use `script.notes.create` with `:name`, `:content`.
+
+```
+> sc = script.notes.create :name => 'barfoo',
+                                :content  => "#!/bin/bash\n echo 'this is startup script.'"
+```
+
+#### Update existing note
+
+use search by `id` and `save`.
+
+```
+> sc = script.notes.select {|note| note.id == '112700760015'}.first
+
+=>   <Fog::SakuraCloud::Script::Note
+    id="112700760015",
+    name="barfoo",
+    note_class="shell",
+    scope="user",
+    content="#!/bin/bash\n echo 'this is startup script.'",
+    description="",
+    remark=nil,
+    availability="available",
+    icon=nil
+  >
+
+
+> sc.name = "foofoo"
+> sc.save
+
+=> true
+```
+
+
+#### Delete Note
+
+use `script.notes.delete('Note_ID')`
+
+
+```
+> script.notes.delete('112600053837')
+
+=> true
+```
+
+or execute delete method for note.
+
+```
+> script.notes.first.delete
+
+=> true
+```
+
+
+#### Register Startup Script to disk.
+
+Work with Volume service.
+
+use `register_script` method with Note id.
+
+##### Example
+
+```
+# single script
+> volume.disks.first.register_script("11260003****")
+
+=> true
+
+# multiple scripts
+> volume.disks.first.register_script(["11260003****", "11260004****"])
+
+=> true
+```
