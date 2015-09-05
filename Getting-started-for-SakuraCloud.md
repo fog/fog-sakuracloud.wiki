@@ -316,7 +316,7 @@ use `configure` method with SSH Key id.
 ##### Example
 
 ```
-> volume.disks.first.configure(11260003****)
+> volume.disks.first.configure("11260003****")
 
 => true
 ```
