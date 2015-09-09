@@ -648,3 +648,21 @@ force stop
 
 => true
 ```
+
+#### Delete servers
+
+execute delete/destroy method for server. The server must be stopped before delete.
+
+```
+> compute.servers.first.delete
+
+=> true
+```
+
+force delete with disk.
+
+```
+> compute.servers.first.delete(true, ["DISK_ID", "DISK_ID"])
+
+=> true
+```
