@@ -22,7 +22,8 @@ You can retreave them from dashboard.
 |Volume(disk) |Fog::Volume::SakuraCloud |Block device for server. |
 |Compute |Fog::Compute::SakuraCloud |Server. |
 |Network |Fog::Network::SakuraCloud |Manage swithces and routers(Internet resource).|
-|Script  |Fog::SakuraCloud::Script |Manage Startup Scripts(Notes).|
+|DNS     |Fog::DNS::SakuraCloud     |Manage DNS(CommonServiceItem resource).|
+|Script  |Fog::SakuraCloud::Script  |Manage Startup Scripts(Notes).|
 
 ## Simple start
 
@@ -839,6 +840,125 @@ use `register_script` method with Note id.
 # multiple scripts
 > volume.disks.first.register_script(["11260003****", "11260004****"])
 >>>>>>> 2c3b32e19152fb5fce209e96ccedd80f2c6a2320:Getting-started-for-SakuraCloud.md
+
+=> true
+```
+
+### DNS Service
+
+Initailize DNS service.
+
+```
+require 'fog/sakuracloud'
+dns = Fog::DNS::SakuraCloud.new(
+  :sakuracloud_api_token => 'YOUR_API_TOKEN',
+  :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET'
+)
+```
+
+or initailize with Fog.credentials
+
+```
+Fog.credentials[:sakuracloud_api_token] = 'YOUR_API_TOKEN'
+Fog.credentials[:sakuracloud_api_token_secret] = 'YOUR_API_TOKEN_SECRET'
+
+dns = Fog::DNS[:sakuracloud]
+```
+
+
+#### Listing zones
+
+use `dns.zones`.
+
+```
+> dns.zones
+=> [  <Fog::DNS::SakuraCloud::Zone
+    id="112700797486",
+    name="sawanoboly.net",
+    description=nil,
+    rr_sets=[{"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"}, {"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.3"}, {"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.4"}],
+    zone="sawanoboly.net",
+    nameservers=["ns1.gslb2.sakura.ne.jp", "ns2.gslb2.sakura.ne.jp"],
+    tags=[]
+  >,
+   <Fog::DNS::SakuraCloud::Zone
+    id="112700797549",
+    name="sawanoboly3.net",
+    description=nil,
+    rr_sets=nil,
+    zone="sawanoboly3.net",
+    nameservers=["ns1.gslb2.sakura.ne.jp", "ns2.gslb2.sakura.ne.jp"],
+    tags=[]
+  >,
+...
+```
+
+#### Create zone
+
+use dns.zones.create with `:zone`.
+
+```
+> zone = dns.zones.create(zone: 'sawanoboly4.net')
+```
+
+It creates new zone.
+
+```
+=>   <Fog::DNS::SakuraCloud::Zone
+    id="112700797573",
+    name="sawanoboly4.net",
+    description=nil,
+    rr_sets=nil,
+    zone="sawanoboly4.net",
+    nameservers=["ns1.gslb2.sakura.ne.jp", "ns2.gslb2.sakura.ne.jp"],
+    tags=[]
+  >
+```
+
+#### Delete zone
+
+use dns.zones.delete('Zone_id')
+
+```
+> dns.zones.delete('112700797573')
+
+=> true
+```
+
+or execute delete method for zone.
+
+```
+> dns.zones.first.delete
+
+=> true
+```
+
+
+#### Modify ResourceRecordSets of Zone
+
+First, load target zone. 
+
+```
+> zone = dns.zones.get('112700797486')
+=>   <Fog::DNS::SakuraCloud::Zone
+    id="112700797486",
+    name="sawanoboly.net",
+    description=nil,
+    rr_sets=[{"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"}, {"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.3"}, {"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.4"}],
+    zone="sawanoboly.net",
+    nameservers=["ns1.gslb2.sakura.ne.jp", "ns2.gslb2.sakura.ne.jp"],
+    tags=[]
+  >
+
+```
+
+add record to rr_sets or delete from rr_sets. Then save it.
+
+```
+> zone.rr_sets <<  {"Name"=>"mail", "Type"=>"A", "RData"=>"192.168.1.5"}
+=> [{"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"}, {"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.3"}, {"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.4"}, {"Name"=>"mail", "Type"=>"A", "RData"=>"192.168.1.5"}]
+
+> zone.save
 
 => true
 ```
