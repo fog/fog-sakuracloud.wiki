@@ -21,7 +21,7 @@ You can retreave them from dashboard.
 |----|----|----|
 |Volume(disk) |Fog::Volume::SakuraCloud |Block device for server. |
 |Compute |Fog::Compute::SakuraCloud |Server. |
-|Network |Fog::Network::SakuraCloud |Manage swithces and routers(Internet resource).|
+|Network |Fog::Network::SakuraCloud |Manage swithces and routers(Internet resource), interfaces.|
 |DNS     |Fog::DNS::SakuraCloud     |Manage DNS(CommonServiceItem resource).|
 |Script  |Fog::SakuraCloud::Script  |Manage Startup Scripts(Notes).|
 
@@ -510,6 +510,82 @@ or execute delete method for router.
 ```
 > network.routers.first.delete
 
+=> true
+```
+
+#### Listing interfaces
+
+use `network.interfaces`.
+
+
+```
+> network.interfaces
+=> [  <Fog::Network::SakuraCloud::Interface
+    id="112700797771",
+    macaddress="9C:A3:BA:30:06:00",
+    ipaddress=nil,
+    user_ipaddress=nil,
+    switch={"ID"=>"112700797602"},
+    server={"ID"=>"112700797610"}
+  >]
+```
+
+#### Add interface to server
+
+use `network.interfaces.regist_onto_server`.
+
+must need Server-ID to create new interface.
+
+```
+> network.interfaces.regist_onto_server('112700797610')
+=>   <Fog::Network::SakuraCloud::Interface
+    id="112700799690",
+    macaddress="9C:A3:BA:30:B6:DD",
+    ipaddress=nil,
+    user_ipaddress=nil,
+    switch=nil,
+    server={"ID"=>"112700797610"}
+  >
+```
+
+#### Connect interface to Switch
+
+use `network.interfaces.connect_to_switch` with interface-ID and switch-ID.
+
+```
+> network.interfaces.connect_to_switch('112700799690', '112700797600')
+=>   <Fog::Network::SakuraCloud::Interface
+    id="112700799690",
+    macaddress="9C:A3:BA:30:B6:DD",
+    ipaddress=nil,
+    user_ipaddress=nil,
+    switch={"ID"=>"112700797600"},
+    server={"ID"=>"112700797610"}
+  >
+```
+or, use `Interface#connect_to_switch`.
+
+
+```
+> interface = network.interfaces.get('112700799690')
+> interface.connect_to_switch('112700797600')
+=> true
+```
+
+#### Delete interface
+
+use `network.interfaces.delete`.
+
+```
+> network.interfaces.delete('112700799690')
+=> true
+```
+
+or, use `Interface#delete`
+
+```
+> interface = network.interfaces.get('112700799690')
+> interface.delete
 => true
 ```
 
