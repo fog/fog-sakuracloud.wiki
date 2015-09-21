@@ -949,25 +949,29 @@ use `dns.zones`.
 ```
 > dns.zones
 => [  <Fog::DNS::SakuraCloud::Zone
-    id="112700797486",
-    name="sawanoboly.net",
+    id="112700799891",
+    name="sawanoboly4.net",
     description=nil,
-    rr_sets=[{"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"}, {"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.3"}, {"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.4"}],
-    zone="sawanoboly.net",
-    nameservers=["ns1.gslb2.sakura.ne.jp", "ns2.gslb2.sakura.ne.jp"],
+    status={"Zone"=>"sawanoboly4.net", "NS"=>["ns1.gslb2.sakura.ne.jp", "ns2.gslb2.sakura.ne.jp"]},
+    settings={"DNS"=>{"ResourceRecordSets"=>[{"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"}]}},
     tags=[]
-  >,
-   <Fog::DNS::SakuraCloud::Zone
-    id="112700797549",
-    name="sawanoboly3.net",
-    description=nil,
-    rr_sets=nil,
-    zone="sawanoboly3.net",
-    nameservers=["ns1.gslb2.sakura.ne.jp", "ns2.gslb2.sakura.ne.jp"],
-    tags=[]
-  >,
+  >]
 ...
 ```
+
+zone has reader methods `#zone`, `#nameservers` and `#rr_sets`.
+
+```
+> dns.zones.first.zone
+=> "sawanoboly4.net"
+
+> dns.zones.first.nameservers
+=> ["ns1.gslb2.sakura.ne.jp", "ns2.gslb2.sakura.ne.jp"]
+
+> dns.zones.first.rr_sets
+=> [{"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"}]
+```
+
 
 #### Create zone
 
@@ -981,12 +985,11 @@ It creates new zone.
 
 ```
 =>   <Fog::DNS::SakuraCloud::Zone
-    id="112700797573",
+    id="112700799891",
     name="sawanoboly4.net",
     description=nil,
-    rr_sets=nil,
-    zone="sawanoboly4.net",
-    nameservers=["ns1.gslb2.sakura.ne.jp", "ns2.gslb2.sakura.ne.jp"],
+    status={"Zone"=>"sawanoboly4.net", "NS"=>["ns1.gslb2.sakura.ne.jp", "ns2.gslb2.sakura.ne.jp"]},
+    settings={"DNS"=>{"ResourceRecordSets"=> nil}},
     tags=[]
   >
 ```
@@ -1028,11 +1031,31 @@ First, load target zone.
 
 ```
 
+create new rrset when empty, pass Array to `#=` method.
+
+```
+> zone.settings['DNS']['ResourceRecordSets'] = [{"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"}]
+=> [{"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"}]
+
+> zone.save
+=> true
+```
+
+
 add record to rr_sets or delete from rr_sets. Then save it.
 
 ```
-> zone.rr_sets <<  {"Name"=>"mail", "Type"=>"A", "RData"=>"192.168.1.5"}
-=> [{"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"}, {"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.3"}, {"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.4"}, {"Name"=>"mail", "Type"=>"A", "RData"=>"192.168.1.5"}]
+> zone.settings['DNS']['ResourceRecordSets'] <<  {"Name"=>"mail", "Type"=>"A", "RData"=>"192.168.1.5"}
+=> [{"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"}, {"Name"=>"mail", "Type"=>"A", "RData"=>"192.168.1.5"}]
+
+> zone.save
+
+=> true
+```
+
+```
+> zone.settings['DNS']['ResourceRecordSets'].delete({"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"})
+=> {"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"}
 
 > zone.save
 
