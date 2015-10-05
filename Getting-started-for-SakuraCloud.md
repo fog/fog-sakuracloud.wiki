@@ -40,7 +40,7 @@ For 1.1.x or later.
     * [Boot or stop servers](#boot-or-stop-servers)
       * [Example: boot server](#example-boot-server)
       * [Example: stop server](#example-stop-server)
-* [Delete Servers](#delete-servers)
+    * [Delete Servers](#delete-servers)
   * [Script Service](#script-service)
     * [Listing notes](#listing-notes)
     * [Create new note](#create-new-note)
@@ -790,7 +790,7 @@ force stop
 => true
 ```
 
-## Delete Servers
+#### Delete Servers
 
 
 execute delete/destroy method for server. The server must be stopped before delete.
