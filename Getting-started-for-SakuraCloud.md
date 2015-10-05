@@ -2,6 +2,55 @@
 
 For 1.1.x or later.
 
+## Table of Contents
+
+
+* [Links](#links)
+* [Requeirement](#requeirement)
+* [Resources](#resources)
+* [Simple start](#simple-start)
+* [Services](#services)
+  * [Volume(disk) Service](#volumedisk-service)
+    * [Listing disk plans](#listing-disk-plans)
+    * [Listing volume templates(archives)](#listing-volume-templatesarchives)
+    * [Create volume from templates(archives)](#create-volume-from-templatesarchives)
+      * [Example: Create SSD installed 'Ubuntu 12\.04'\.](#example-create-ssd-installed-ubuntu-1204)
+    * [Listing available disks](#listing-available-disks)
+    * [Delete disk](#delete-disk)
+      * [Example: Delete all disks](#example-delete-all-disks)
+    * [Associate IP address to disk](#associate-ip-address-to-disk)
+  * [SSH Key Service (Part of the Compute Service)](#ssh-key-service-part-of-the-compute-service)
+    * [Listing SSH Keys](#listing-ssh-keys)
+    * [Add SSH Key to disk\.](#add-ssh-key-to-disk)
+      * [Example](#example)
+  * [Network Service](#network-service)
+    * [Listing switches](#listing-switches)
+    * [Listing routers(Internet resource)](#listing-routersinternet-resource)
+    * [Create switch](#create-switch)
+    * [Create router](#create-router)
+    * [Delete switch](#delete-switch)
+    * [Delete Router](#delete-router)
+  * [Compute Service](#compute-service)
+    * [Listing server plans](#listing-server-plans)
+    * [Listing zones](#listing-zones)
+    * [Create server](#create-server)
+      * [Example: Create server with public switch connection\.](#example-create-server-with-public-switch-connection)
+      * [Example: Create server with specific switch connection\.](#example-create-server-with-specific-switch-connection)
+    * [Listing available servers](#listing-available-servers)
+    * [Boot or stop servers](#boot-or-stop-servers)
+      * [Example: boot server](#example-boot-server)
+      * [Example: stop server](#example-stop-server)
+* [Delete Servers](#delete-servers)
+  * [Script Service](#script-service)
+    * [Listing notes](#listing-notes)
+    * [Create new note](#create-new-note)
+    * [Update existing note](#update-existing-note)
+    * [Delete Note](#delete-note)
+    * [Register Startup Script to disk\.](#register-startup-script-to-disk)
+      * [Example](#example-1)
+
+Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
+
 ## Links
 
 - Product Information: http://cloud.sakura.ad.jp/
