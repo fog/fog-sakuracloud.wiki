@@ -658,7 +658,7 @@ or initailize with `Fog.credentials`
 Fog.credentials[:sakuracloud_api_token] = 'YOUR_API_TOKEN'
 Fog.credentials[:sakuracloud_api_token_secret] = 'YOUR_API_TOKEN_SECRET'
 
-volume = Fog::Compute[:sakuracloud]
+compute = Fog::Compute[:sakuracloud]
 ```
 
 
