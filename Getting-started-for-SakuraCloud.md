@@ -2,8 +2,8 @@
 
 For 1.4.x or later.
 
-## Table of Contents
-
+Table of Contents
+=================
 
 * [Links](#links)
 * [Requeirement](#requeirement)
@@ -18,6 +18,7 @@ For 1.4.x or later.
     * [Listing available disks](#listing-available-disks)
     * [Delete disk](#delete-disk)
       * [Example: Delete all disks](#example-delete-all-disks)
+    * [Attach Disk to a server](#attach-disk-to-a-server)
     * [Associate IP address to disk](#associate-ip-address-to-disk)
   * [SSH Key Service (Part of the Compute Service)](#ssh-key-service-part-of-the-compute-service)
     * [Listing SSH Keys](#listing-ssh-keys)
@@ -30,6 +31,10 @@ For 1.4.x or later.
     * [Create router](#create-router)
     * [Delete switch](#delete-switch)
     * [Delete Router](#delete-router)
+    * [Listing interfaces](#listing-interfaces)
+    * [Add interface to server](#add-interface-to-server)
+    * [Connect interface to Switch](#connect-interface-to-switch)
+    * [Delete interface](#delete-interface)
   * [Compute Service](#compute-service)
     * [Listing server plans](#listing-server-plans)
     * [Listing zones](#listing-zones)
@@ -48,8 +53,14 @@ For 1.4.x or later.
     * [Delete Note](#delete-note)
     * [Register Startup Script to disk\.](#register-startup-script-to-disk)
       * [Example](#example-1)
+  * [DNS Service](#dns-service)
+    * [Listing zones](#listing-zones-1)
+    * [Create zone](#create-zone)
+    * [Delete zone](#delete-zone)
+    * [Modify ResourceRecordSets of Zone](#modify-resourcerecordsets-of-zone)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
+
 
 ## Links
 
