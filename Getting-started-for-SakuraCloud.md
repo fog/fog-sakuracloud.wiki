@@ -261,10 +261,10 @@ With specific SizeMB.
 disk = volume.disks.create :name => 'foobar2',
                            :plan  => 2,  # Type Standard
                            :source_archive => 112500463685, # Ubuntu12.04
-                           :size_mb => 40960 # SizeMB must be 20480,40960,61440,81920,102400,256000,512000,768000,1048576,2097152,4194304
+                           :size_mb => 40960
 ```
 
-It creates 40960MB disk.
+It creates Standard 40960MB disk.
 
 ```
 =>   <Fog::Volume::SakuraCloud::Disk
@@ -278,6 +278,10 @@ It creates 40960MB disk.
     source_archive={"ID"=>"112500463685", "Name"=>"Ubuntu Server 12.04.3 LTS 64bit (基本セット)", "Availability"=>"available", "SizeMB"=>20480, "Plan"=>{"ID"=>2, "StorageClass"=>"iscsi1204", "Name"=>"標準プラン"}, "Storage"=>{"ID"=>"3100297001", "Class"=>"iscsi1204", "Name"=>"sac-is1b-arc-st01", "Zone"=>{"ID"=>31002, "Name"=>"is1b", "Region"=>{"ID"=>310, "Name"=>"石狩"}}, "DiskPlan"=>{"ID"=>2, "StorageClass"=>"iscsi1204", "Name"=>"標準プラン"}}, "BundleInfo"=>nil}
   >
 ```
+
+> Note: valid SizeMBs by Plans  
+> SSD: 40960,61440,81920,102400,256000,512000,768000,1048576,2097152,4194304 
+> 標準: 20480,102400,256000,512000
 
 #### Listing available disks
 
