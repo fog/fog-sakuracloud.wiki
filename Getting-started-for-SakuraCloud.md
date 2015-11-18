@@ -356,6 +356,27 @@ or execute delete method for disk.
 ```
 > volume.disks.each {|d| d.delete}
 ```
+#### Attach Disk to a server
+
+use `disk.attach('Server_id')`
+
+```
+> disk = volume.disks.get('112700978388')
+=>   <Fog::Volume::SakuraCloud::Disk
+    id="112700978388",
+    name="foobar2",
+    connection="ide",
+    availability="available",
+    plan={"ID"=>2, "StorageClass"=>"iscsi1204", "Name"=>"標準プラン"},
+    size_mb=40960,
+    source_disk=nil,
+    source_archive={"ID"=>"112500463685", "Name"=>"Ubuntu Server 12.04.3 LTS 64bit (基本セット)", "Availability"=>"available", "SizeMB"=>20480, "Plan"=>{"ID"=>2, "StorageClass"=>"iscsi1204", "Name"=>"標準プラン"}, "Storage"=>{"ID"=>"3100297001", "Class"=>"iscsi1204", "Name"=>"sac-is1b-arc-st01", "Zone"=>{"ID"=>31002, "Name"=>"is1b", "Region"=>{"ID"=>310, "Name"=>"石狩"}}, "DiskPlan"=>{"ID"=>2, "StorageClass"=>"iscsi1204", "Name"=>"標準プラン"}}, "BundleInfo"=>nil}
+  >
+
+> disk.attach('112700978415')
+=> true
+```
+
 
 #### Associate IP address to disk
 
