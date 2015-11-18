@@ -2,6 +2,55 @@
 
 For 1.4.x or later.
 
+## Table of Contents
+
+
+* [Links](#links)
+* [Requeirement](#requeirement)
+* [Resources](#resources)
+* [Simple start](#simple-start)
+* [Services](#services)
+  * [Volume(disk) Service](#volumedisk-service)
+    * [Listing disk plans](#listing-disk-plans)
+    * [Listing volume templates(archives)](#listing-volume-templatesarchives)
+    * [Create volume from templates(archives)](#create-volume-from-templatesarchives)
+      * [Example: Create SSD installed 'Ubuntu 12\.04'\.](#example-create-ssd-installed-ubuntu-1204)
+    * [Listing available disks](#listing-available-disks)
+    * [Delete disk](#delete-disk)
+      * [Example: Delete all disks](#example-delete-all-disks)
+    * [Associate IP address to disk](#associate-ip-address-to-disk)
+  * [SSH Key Service (Part of the Compute Service)](#ssh-key-service-part-of-the-compute-service)
+    * [Listing SSH Keys](#listing-ssh-keys)
+    * [Add SSH Key to disk\.](#add-ssh-key-to-disk)
+      * [Example](#example)
+  * [Network Service](#network-service)
+    * [Listing switches](#listing-switches)
+    * [Listing routers(Internet resource)](#listing-routersinternet-resource)
+    * [Create switch](#create-switch)
+    * [Create router](#create-router)
+    * [Delete switch](#delete-switch)
+    * [Delete Router](#delete-router)
+  * [Compute Service](#compute-service)
+    * [Listing server plans](#listing-server-plans)
+    * [Listing zones](#listing-zones)
+    * [Create server](#create-server)
+      * [Example: Create server with public switch connection\.](#example-create-server-with-public-switch-connection)
+      * [Example: Create server with specific switch connection\.](#example-create-server-with-specific-switch-connection)
+    * [Listing available servers](#listing-available-servers)
+    * [Boot or stop servers](#boot-or-stop-servers)
+      * [Example: boot server](#example-boot-server)
+      * [Example: stop server](#example-stop-server)
+    * [Delete Servers](#delete-servers)
+  * [Script Service](#script-service)
+    * [Listing notes](#listing-notes)
+    * [Create new note](#create-new-note)
+    * [Update existing note](#update-existing-note)
+    * [Delete Note](#delete-note)
+    * [Register Startup Script to disk\.](#register-startup-script-to-disk)
+      * [Example](#example-1)
+
+Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
+
 ## Links
 
 - Product Information: http://cloud.sakura.ad.jp/
@@ -21,8 +70,9 @@ You can retreave them from dashboard.
 |----|----|----|
 |Volume(disk) |Fog::Volume::SakuraCloud |Block device for server. |
 |Compute |Fog::Compute::SakuraCloud |Server. |
-|Network |Fog::Network::SakuraCloud |Manage swithces and routers(Internet resource).|
-|Script  |Fog::SakuraCloud::Script |Manage Startup Scripts(Notes).|
+|Network |Fog::Network::SakuraCloud |Manage swithces and routers(Internet resource), interfaces.|
+|DNS     |Fog::DNS::SakuraCloud     |Manage DNS(CommonServiceItem resource).|
+|Script  |Fog::SakuraCloud::Script  |Manage Startup Scripts(Notes).|
 
 ## Simple start
 
@@ -536,6 +586,82 @@ or execute delete method for router.
 => true
 ```
 
+#### Listing interfaces
+
+use `network.interfaces`.
+
+
+```
+> network.interfaces
+=> [  <Fog::Network::SakuraCloud::Interface
+    id="112700797771",
+    macaddress="9C:A3:BA:30:06:00",
+    ipaddress=nil,
+    user_ipaddress=nil,
+    switch={"ID"=>"112700797602"},
+    server={"ID"=>"112700797610"}
+  >]
+```
+
+#### Add interface to server
+
+use `network.interfaces.regist_onto_server`.
+
+must need Server-ID to create new interface.
+
+```
+> network.interfaces.regist_onto_server('112700797610')
+=>   <Fog::Network::SakuraCloud::Interface
+    id="112700799690",
+    macaddress="9C:A3:BA:30:B6:DD",
+    ipaddress=nil,
+    user_ipaddress=nil,
+    switch=nil,
+    server={"ID"=>"112700797610"}
+  >
+```
+
+#### Connect interface to Switch
+
+use `network.interfaces.connect_to_switch` with interface-ID and switch-ID.
+
+```
+> network.interfaces.connect_to_switch('112700799690', '112700797600')
+=>   <Fog::Network::SakuraCloud::Interface
+    id="112700799690",
+    macaddress="9C:A3:BA:30:B6:DD",
+    ipaddress=nil,
+    user_ipaddress=nil,
+    switch={"ID"=>"112700797600"},
+    server={"ID"=>"112700797610"}
+  >
+```
+or, use `Interface#connect_to_switch`.
+
+
+```
+> interface = network.interfaces.get('112700799690')
+> interface.connect_to_switch('112700797600')
+=> true
+```
+
+#### Delete interface
+
+use `network.interfaces.delete`.
+
+```
+> network.interfaces.delete('112700799690')
+=> true
+```
+
+or, use `Interface#delete`
+
+```
+> interface = network.interfaces.get('112700799690')
+> interface.delete
+=> true
+```
+
 
 ### Compute Service
 
@@ -556,7 +682,7 @@ or initailize with `Fog.credentials`
 Fog.credentials[:sakuracloud_api_token] = 'YOUR_API_TOKEN'
 Fog.credentials[:sakuracloud_api_token_secret] = 'YOUR_API_TOKEN_SECRET'
 
-volume = Fog::Compute[:sakuracloud]
+compute = Fog::Compute[:sakuracloud]
 ```
 
 
@@ -688,7 +814,7 @@ force stop
 => true
 ```
 
-## Delete Servers
+#### Delete Servers
 
 
 execute delete/destroy method for server. The server must be stopped before delete.
@@ -863,6 +989,148 @@ use `register_script` method with Note id.
 # multiple scripts
 > volume.disks.first.register_script(["11260003****", "11260004****"])
 >>>>>>> 2c3b32e19152fb5fce209e96ccedd80f2c6a2320:Getting-started-for-SakuraCloud.md
+
+=> true
+```
+
+### DNS Service
+
+Initailize DNS service.
+
+```
+require 'fog/sakuracloud'
+dns = Fog::DNS::SakuraCloud.new(
+  :sakuracloud_api_token => 'YOUR_API_TOKEN',
+  :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET'
+)
+```
+
+or initailize with Fog.credentials
+
+```
+Fog.credentials[:sakuracloud_api_token] = 'YOUR_API_TOKEN'
+Fog.credentials[:sakuracloud_api_token_secret] = 'YOUR_API_TOKEN_SECRET'
+
+dns = Fog::DNS[:sakuracloud]
+```
+
+
+#### Listing zones
+
+use `dns.zones`.
+
+```
+> dns.zones
+=> [  <Fog::DNS::SakuraCloud::Zone
+    id="112700799891",
+    name="sawanoboly4.net",
+    description=nil,
+    status={"Zone"=>"sawanoboly4.net", "NS"=>["ns1.gslb2.sakura.ne.jp", "ns2.gslb2.sakura.ne.jp"]},
+    settings={"DNS"=>{"ResourceRecordSets"=>[{"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"}]}},
+    tags=[]
+  >]
+...
+```
+
+zone has reader methods `#zone`, `#nameservers` and `#rr_sets`.
+
+```
+> dns.zones.first.zone
+=> "sawanoboly4.net"
+
+> dns.zones.first.nameservers
+=> ["ns1.gslb2.sakura.ne.jp", "ns2.gslb2.sakura.ne.jp"]
+
+> dns.zones.first.rr_sets
+=> [{"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"}]
+```
+
+
+#### Create zone
+
+use dns.zones.create with `:zone`.
+
+```
+> zone = dns.zones.create(zone: 'sawanoboly4.net')
+```
+
+It creates new zone.
+
+```
+=>   <Fog::DNS::SakuraCloud::Zone
+    id="112700799891",
+    name="sawanoboly4.net",
+    description=nil,
+    status={"Zone"=>"sawanoboly4.net", "NS"=>["ns1.gslb2.sakura.ne.jp", "ns2.gslb2.sakura.ne.jp"]},
+    settings={"DNS"=>{"ResourceRecordSets"=> nil}},
+    tags=[]
+  >
+```
+
+#### Delete zone
+
+use dns.zones.delete('Zone_id')
+
+```
+> dns.zones.delete('112700797573')
+
+=> true
+```
+
+or execute delete method for zone.
+
+```
+> dns.zones.first.delete
+
+=> true
+```
+
+
+#### Modify ResourceRecordSets of Zone
+
+First, load target zone. 
+
+```
+> zone = dns.zones.get('112700797486')
+=>   <Fog::DNS::SakuraCloud::Zone
+    id="112700797486",
+    name="sawanoboly.net",
+    description=nil,
+    rr_sets=[{"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"}, {"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.3"}, {"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.4"}],
+    zone="sawanoboly.net",
+    nameservers=["ns1.gslb2.sakura.ne.jp", "ns2.gslb2.sakura.ne.jp"],
+    tags=[]
+  >
+
+```
+
+create new rrset when empty, pass Array to `#=` method.
+
+```
+> zone.settings['DNS']['ResourceRecordSets'] = [{"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"}]
+=> [{"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"}]
+
+> zone.save
+=> true
+```
+
+
+add record to rr_sets or delete from rr_sets. Then save it.
+
+```
+> zone.settings['DNS']['ResourceRecordSets'] <<  {"Name"=>"mail", "Type"=>"A", "RData"=>"192.168.1.5"}
+=> [{"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"}, {"Name"=>"mail", "Type"=>"A", "RData"=>"192.168.1.5"}]
+
+> zone.save
+
+=> true
+```
+
+```
+> zone.settings['DNS']['ResourceRecordSets'].delete({"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"})
+=> {"Name"=>"www", "Type"=>"A", "RData"=>"192.168.1.2"}
+
+> zone.save
 
 => true
 ```
