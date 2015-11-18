@@ -1,6 +1,6 @@
 # Getting started for SakuraCloud
 
-For 1.1.x or later.
+For 1.4.x or later.
 
 ## Links
 
@@ -191,6 +191,30 @@ It creates disk.
     SizeMB=20480,
     SourceDisk=nil,
     SourceArchive={"id"=>"112500463685", "name"=>"Ubuntu Server 12.04.3 LTS 64bit (基本セット)", "Availability"=>"available", "SizeMB"=>20480, "Plan"=>{"id"=>2, "StorageClass"=>"iscsi1204", "name"=>"標準プラン"}, "Storage"=>{"id"=>"3100297001", "Class"=>"iscsi1204", "name"=>"sac-is1b-arc-st01", "Zone"=>{"id"=>31002, "name"=>"is1b", "Region"=>{"id"=>310, "name"=>"石狩"}}, "DiskPlan"=>{"id"=>2, "StorageClass"=>"iscsi1204", "name"=>"標準プラン"}}, "BundleInfo"=>nil}
+  >
+```
+
+With specific SizeMB.
+
+```
+disk = volume.disks.create :name => 'foobar2',
+                           :plan  => 2,  # Type Standard
+                           :source_archive => 112500463685, # Ubuntu12.04
+                           :size_mb => 40960 # SizeMB must be 20480,40960,61440,81920,102400,256000,512000,768000,1048576,2097152,4194304
+```
+
+It creates 40960MB disk.
+
+```
+=>   <Fog::Volume::SakuraCloud::Disk
+    id="112700978388",
+    name="foobar2",
+    connection="ide",
+    availability="migrating",
+    plan={"ID"=>2, "StorageClass"=>"iscsi1204", "Name"=>"標準プラン"},
+    size_mb=40960,
+    source_disk=nil,
+    source_archive={"ID"=>"112500463685", "Name"=>"Ubuntu Server 12.04.3 LTS 64bit (基本セット)", "Availability"=>"available", "SizeMB"=>20480, "Plan"=>{"ID"=>2, "StorageClass"=>"iscsi1204", "Name"=>"標準プラン"}, "Storage"=>{"ID"=>"3100297001", "Class"=>"iscsi1204", "Name"=>"sac-is1b-arc-st01", "Zone"=>{"ID"=>31002, "Name"=>"is1b", "Region"=>{"ID"=>310, "Name"=>"石狩"}}, "DiskPlan"=>{"ID"=>2, "StorageClass"=>"iscsi1204", "Name"=>"標準プラン"}}, "BundleInfo"=>nil}
   >
 ```
 
