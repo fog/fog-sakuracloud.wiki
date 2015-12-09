@@ -137,7 +137,8 @@ Initailize Volume service.
 require 'fog/sakuracloud'
 volume = Fog::Volume::SakuraCloud.new(
   :sakuracloud_api_token => 'YOUR_API_TOKEN',
-  :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET'
+  :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET',
+  :api_zone => "tk1a"   # optional, is1b by default
 )
 ```
 
@@ -455,7 +456,8 @@ Initailize Network service.
 require 'fog/sakuracloud'
 network = Fog::Network::SakuraCloud.new(
   :sakuracloud_api_token => 'YOUR_API_TOKEN',
-  :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET'
+  :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET',
+  :api_zone => "tk1a"   # optional, is1b by default
 )
 ```
 
@@ -707,7 +709,8 @@ Initailize Compute service.
 require 'fog/sakuracloud'
 compute = Fog::Compute::SakuraCloud.new(
   :sakuracloud_api_token => 'YOUR_API_TOKEN',
-  :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET'
+  :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET',
+  :api_zone => "tk1a"   # optional, is1b by default
 )
 ```
 
@@ -877,7 +880,8 @@ Initailize Script service.
 require 'fog/sakuracloud'
 script = Fog::SakuraCloud::Script.new(
   :sakuracloud_api_token => 'YOUR_API_TOKEN',
-  :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET'
+  :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET',
+  :api_zone => "tk1a"   # optional, is1b by default
 )
 ```
 
@@ -1037,7 +1041,8 @@ Initailize DNS service.
 require 'fog/sakuracloud'
 dns = Fog::DNS::SakuraCloud.new(
   :sakuracloud_api_token => 'YOUR_API_TOKEN',
-  :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET'
+  :sakuracloud_api_token_secret => 'YOUR_API_TOKEN_SECRET',
+  :api_zone => "tk1a"   # optional, is1b by default
 )
 ```
 
