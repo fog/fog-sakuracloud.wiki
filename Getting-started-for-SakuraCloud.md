@@ -1,6 +1,6 @@
 # Getting started for SakuraCloud
 
-For 1.4.x or later.
+For 1.5.x or later.
 
 Table of Contents
 =================
