@@ -642,6 +642,23 @@ use `collect_monitor`
 ...
 ```
 
+filter by start and end.
+
+```
+> router.collect_monitor('2015-12-17T18:45:00+09:00', '2015-12-17T19:00:00+09:00')
+=> {"2015-12-17T18:50:00+09:00"=>{"In"=>nil, "Out"=>nil},
+ "2015-12-17T18:55:00+09:00"=>{"In"=>nil, "Out"=>nil},
+ "2015-12-17T19:00:00+09:00"=>{"In"=>nil, "Out"=>nil},
+ "2015-12-17T19:05:00+09:00"=>{"In"=>nil, "Out"=>nil}}
+
+## get values after 24 hours of the start time
+> router.collect_monitor("2015-12-17T18:50:00+09:00")
+
+## from 24hours before end
+> router.collect_monitor(nil, '2015-12-17T19:00:00+09:00')
+```
+
+
 
 #### Listing interfaces
 
