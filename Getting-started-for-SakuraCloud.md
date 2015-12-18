@@ -31,6 +31,7 @@ Table of Contents
     * [Create router](#create-router)
     * [Delete switch](#delete-switch)
     * [Delete Router](#delete-router)
+    * [Collect traffic amount of Router](#collect-traffic-amount-of-router)
     * [Listing interfaces](#listing-interfaces)
     * [Add interface to server](#add-interface-to-server)
     * [Connect interface to Switch](#connect-interface-to-switch)
@@ -623,6 +624,24 @@ or execute delete method for router.
 
 => true
 ```
+
+#### Collect traffic amount of Router
+
+use `collect_monitor`
+
+```
+> router = network.routers.get('112701085218')
+> router.collect_monitor
+=> {"2015-12-17T14:05:00+09:00"=>{"In"=>nil, "Out"=>nil},
+ "2015-12-17T14:10:00+09:00"=>{"In"=>nil, "Out"=>nil},
+ "2015-12-17T14:15:00+09:00"=>{"In"=>nil, "Out"=>nil},
+ "2015-12-17T14:20:00+09:00"=>{"In"=>nil, "Out"=>nil},
+ "2015-12-17T14:25:00+09:00"=>{"In"=>nil, "Out"=>nil},
+ "2015-12-17T14:30:00+09:00"=>{"In"=>nil, "Out"=>nil},
+ "2015-12-17T14:35:00+09:00"=>{"In"=>nil, "Out"=>nil},
+...
+```
+
 
 #### Listing interfaces
 
