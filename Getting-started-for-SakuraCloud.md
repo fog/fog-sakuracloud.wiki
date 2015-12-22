@@ -1,6 +1,6 @@
 # Getting started for SakuraCloud
 
-For 1.5.x or later.
+For 1.7.x or later.
 
 Table of Contents
 =================
@@ -31,6 +31,7 @@ Table of Contents
     * [Create router](#create-router)
     * [Delete switch](#delete-switch)
     * [Delete Router](#delete-router)
+    * [Change BandWidth of Router](#change-bandwidth-of-router)
     * [Collect traffic amount of Router](#collect-traffic-amount-of-router)
     * [Listing interfaces](#listing-interfaces)
     * [Add interface to server](#add-interface-to-server)
@@ -624,6 +625,28 @@ or execute delete method for router.
 
 => true
 ```
+
+#### Change BandWidth of Router
+
+> Notice: This operation will changes Router ID.
+
+```
+> router = network.routers.get('112701085218')
+> router.change_bandwidth(1000)
+=>   <Fog::Network::SakuraCloud::Router
+    id="112701094436",
+    name="foort02",
+    description="",
+    networkmasklen=28,
+    bandwidthmbps=1000,
+    switch={"ID"=>"112701094433", "Name"=>"foort02", "Scope"=>"user", "UserSubnet"=>nil, "HybridConnection"=>nil, "Subnets"=>[{"ID"=>1329, "NetworkAddress"=>"27.133.138.160", "NetworkMaskLen"=>28, "DefaultRoute"=>"27.133.138.161", "NextHop"=>nil, "StaticRoute"=>nil}], "IPv6Nets"=>[], "Bridge"=>nil}
+  >
+
+
+> router.id
+=> 112701094436  ## ID has changed.
+```
+
 
 #### Collect traffic amount of Router
 
