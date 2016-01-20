@@ -6,7 +6,7 @@ Table of Contents
 =================
 
 * [Links](#links)
-* [Requeirement](#requeirement)
+* [Requirements](#requirements)
 * [Resources](#resources)
 * [Simple start](#simple-start)
 * [Services](#services)
@@ -69,12 +69,12 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc.go)
 - Product Information: http://cloud.sakura.ad.jp/
 - API Reference(1.1): http://developer.sakura.ad.jp/cloud/api/1.1/
 
-## Requeirement
+## Requirements
 
 - API TOKEN
 - API TOKEN SECRET
 
-You can retreave them from dashboard.
+You can retrieve them from the dashboard.
 
 
 ## Resources
@@ -89,7 +89,7 @@ You can retreave them from dashboard.
 
 ## Simple start
 
-Inital boot from template with ssh key.
+Initial boot from template with ssh key.
 
 ```
 require 'fog/sakuracloud'
@@ -133,7 +133,7 @@ Usage for SakuraCloud Services.
 
 ### Volume(disk) Service
 
-Initailize Volume service.
+Initialize Volume service.
 
 ```
 require 'fog/sakuracloud'
@@ -144,7 +144,7 @@ volume = Fog::Volume::SakuraCloud.new(
 )
 ```
 
-or initailize with `Fog.credentials`
+or initialize with `Fog.credentials`
 
 
 ```
@@ -410,7 +410,7 @@ disk.associate_ip('133.242.xxxx.xxx', 28, '133.242.xxx.xxx')
 
 ### SSH Key Service (Part of the Compute Service)
 
-Initailize Compute service.
+Initialize Compute service.
 
 ```
 require 'fog/sakuracloud'
@@ -452,7 +452,7 @@ use `configure` method with SSH Key id.
 
 ### Network Service
 
-Initailize Network service.
+Initialize Network service.
 
 ```
 require 'fog/sakuracloud'
@@ -463,7 +463,7 @@ network = Fog::Network::SakuraCloud.new(
 )
 ```
 
-or initailize with `Fog.credentials`
+or initialize with `Fog.credentials`
 
 
 ```
@@ -762,7 +762,7 @@ or, use `Interface#delete`
 
 ### Compute Service
 
-Initailize Compute service.
+Initialize Compute service.
 
 ```
 require 'fog/sakuracloud'
@@ -773,7 +773,7 @@ compute = Fog::Compute::SakuraCloud.new(
 )
 ```
 
-or initailize with `Fog.credentials`
+or initialize with `Fog.credentials`
 
 
 ```
@@ -862,7 +862,7 @@ server = compute.servers.create :name => 'foobar',
 
 It creates server with specific switch.
 
-You can pass multiple connection with comma sepaleted string like '1126000xxxx,1126000xxxx,1126000xxxx'.
+You can pass multiple connection with comma separated string like '1126000xxxx,1126000xxxx,1126000xxxx'.
 
 #### Listing available servers
 
@@ -933,7 +933,7 @@ force delete with disk.
 ### Script Service
 
 
-Initailize Script service.
+Initialize Script service.
 
 ```
 require 'fog/sakuracloud'
@@ -944,7 +944,7 @@ script = Fog::SakuraCloud::Script.new(
 )
 ```
 
-or initailize with `Fog.credentials`
+or initialize with `Fog.credentials`
 
 
 ```
@@ -1094,7 +1094,7 @@ use `register_script` method with Note id.
 
 ### DNS Service
 
-Initailize DNS service.
+Initialize DNS service.
 
 ```
 require 'fog/sakuracloud'
@@ -1105,7 +1105,7 @@ dns = Fog::DNS::SakuraCloud.new(
 )
 ```
 
-or initailize with Fog.credentials
+or initialize with Fog.credentials
 
 ```
 Fog.credentials[:sakuracloud_api_token] = 'YOUR_API_TOKEN'
